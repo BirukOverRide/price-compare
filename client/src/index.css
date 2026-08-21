@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #1a1612;
+  --color-paper: #f3eadc;
+  --color-cream: #faf6ef;
+  --color-clay: #c24d2c;
+  --color-clay-dark: #9c3b21;
+  --color-moss: #1f6b4a;
+  --color-moss-soft: #e6f3ec;
+  --color-amber: #b45309;
+  --color-amber-soft: #f8ead4;
+  --color-rose: #9f1239;
+  --color-rose-soft: #fde8ee;
+  --color-line: #e2d6c4;
+  --color-muted: #7a7166;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-clay) 30%, white);
+}
+
+input,
+select,
+button {
+  font-family: inherit;
+}
+
+.grain {
+  background-image: radial-gradient(rgba(26, 22, 18, 0.045) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #efe6d6 0%, #f7f1e6 45%, #efe6d6 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.45s ease both;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

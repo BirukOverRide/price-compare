@@ -1,0 +1,19 @@
+{
+  "name": "price-compare-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "UV_THREADPOOL_SIZE=32 node --watch src/index.js",
+    "start": "UV_THREADPOOL_SIZE=32 node src/index.js",
+    "test": "UV_THREADPOOL_SIZE=32 node --test src/lib/*.test.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "puppeteer-core": "^25.8.0",
+    "undici": "^7.19.0"
+  }
+}
